@@ -215,7 +215,8 @@ New-Item -ItemType SymbolicLink -Force -Path $env:LOCALAPPDATA/Packages/Microsof
 
 # 各種config
 $excludedList = @(
-    "bash"
+    ".profile"
+    , "bash"
     , "PowerShell"
     , "WindowsTerminal"
 )
@@ -223,6 +224,7 @@ New-Item -ItemType Directory -Force -Path $HOME/.config
 Get-ChildItem -Path $REPO_HOME/config/* | Where-Object { $excludedList -notcontains $_.Name } | ForEach-Object {
     New-Item -ItemType SymbolicLink -Force -Path "$HOME/.config/$($_.Name)" -Target $_.FullName
 }
+New-Item -ItemType SymbolicLink -Force -Path "$HOME/.profile" -Target "$REPO_HOME/config/.profile"
 New-Item -ItemType SymbolicLink -Force -Path "$HOME/.bash_profile" -Target "$REPO_HOME/config/bash/.bash_profile"
 New-Item -ItemType SymbolicLink -Force -Path "$HOME/.bashrc" -Target "$REPO_HOME/config/bash/.bashrc"
 New-Item -ItemType SymbolicLink -Force -Path "$HOME/.bash_aliases" -Target "$REPO_HOME/config/bash/.bash_aliases"

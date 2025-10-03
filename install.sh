@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 set -x
 
-# TODO: 見直しする
 REPO_HOME="${INSTALL_DIR:-$HOME/repos/dotfiles}"
-. "$REPO_HOME/config/bash/.bash_profile"
+. "$REPO_HOME/config/.profile"
 
 # toolsディレクトリの作成
 toolsDir="$REPO_HOME/tools"
 if [ ! -d "$toolsDir" ]; then
     mkdir -p "$toolsDir"
 fi
+
+# profile
+ln -sfv "$REPO_HOME/config/.profile" "$HOME/.profile"
 
 # bash
 ln -sfv "$REPO_HOME/config/bash/.bash_profile" "$HOME/.bash_profile"
