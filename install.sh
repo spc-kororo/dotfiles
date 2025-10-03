@@ -47,6 +47,9 @@ sudo apt install shellcheck
 ## shfmt
 sudo apt install shfmt
 
+## lessのシンタックスハイライト
+apt install source-highlight
+
 # starship
 curl -sS https://starship.rs/install.sh | sh
 

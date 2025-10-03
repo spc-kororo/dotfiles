@@ -21,8 +21,13 @@ HISTTIMEFORMAT="%Y/%m/%d %H:%M:%S "
 # コマンド実行時、ウィンドウサイズを確認して必要に応じて$LINESと$COLUMNSの値を更新する
 shopt -s checkwinsize
 
-# lessの入力プリプロセッサを有効化する
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+# lessのシンタックスハイライトおよび入力プリプロセッサを有効化する
+if type source-highlight >/dev/null 2>&1; then
+    export LESSOPEN="| /usr/share/source-highlight/src-hilite-lesspipe.sh %s"
+    export LESS=' -R '
+else
+    [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+fi
 
 # プロンプト表示をカスタマイズする
 if type starship >/dev/null 2>&1; then
