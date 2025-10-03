@@ -8,7 +8,7 @@ REPO_HOME="${INSTALL_DIR:-$HOME/repos/dotfiles}"
 # toolsディレクトリの作成
 toolsDir="$REPO_HOME/tools"
 if [ ! -d "$toolsDir" ]; then
-  mkdir -p "$toolsDir"
+    mkdir -p "$toolsDir"
 fi
 
 # bash
@@ -30,7 +30,10 @@ excludeList=(
     "PowerShell"
     "WindowsTerminal"
 )
-excludePattern="$(IFS="|"; echo "${excludeList[*]}")"
+excludePattern="$(
+    IFS="|"
+    echo "${excludeList[*]}"
+)"
 find "$REPO_HOME/config" -maxdepth 1 -mindepth 1 |
     grep -E -v "^$REPO_HOME/config/($excludePattern)" |
     xargs -I {} echo ln -sfv {} "$XDG_CONFIG_HOME/"
@@ -50,10 +53,10 @@ sudo apt install fzf
 
 # fzf_bash_completion
 if [ ! -d "$toolsDir/fzf-tab-completion" ]; then
-  pushd "$toolsDir" || exit
-  git clone https://github.com/lincheney/fzf-tab-completion.git
-  ln -s "$toolsDir/fzf-tab-completion/bash/fzf-bash-completion.sh" "$MY_BIN_PATH/fzf-bash-completion_bash.sh"
-  popd || exit
+    pushd "$toolsDir" || exit
+    git clone https://github.com/lincheney/fzf-tab-completion.git
+    ln -s "$toolsDir/fzf-tab-completion/bash/fzf-bash-completion.sh" "$MY_BIN_PATH/fzf-bash-completion_bash.sh"
+    popd || exit
 fi
 
 # zoxide
@@ -67,7 +70,7 @@ ln -s /usr/bin/batcat "$MY_BIN_PATH/bat"
 # 参考：https://qiita.com/query1000/items/6ea7665529b022eb5f45
 FONT_CONF_PATH=/etc/fonts/local.conf
 if [ ! -f $FONT_CONF_PATH ]; then
-    cat > $FONT_CONF_PATH <<EOS
+    cat >$FONT_CONF_PATH <<EOS
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
 <fontconfig>
