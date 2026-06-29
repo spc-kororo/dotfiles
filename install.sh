@@ -71,6 +71,9 @@ sudo apt install zoxide
 sudo apt install bat
 ln -s /usr/bin/batcat "$MY_BIN_PATH/bat"
 
+# Mise
+curl https://mise.run | sh
+
 # Font
 # 参考：https://qiita.com/query1000/items/6ea7665529b022eb5f45
 FONT_CONF_PATH=/etc/fonts/local.conf

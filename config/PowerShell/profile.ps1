@@ -29,8 +29,14 @@ Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
 # zoxideの有効化
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
+# Miseの有効化
+mise activate pwsh | Out-String | Invoke-Expression
+
 # プロンプトカスタマイズモジュールの初期設定
 Invoke-Expression (&starship init powershell)
 
 # 文字コード変更
 [Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding('utf-8')
+
+# 共有スクリプトのパス設定
+$env:PATH += "$PSScriptRoot/Scripts"

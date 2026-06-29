@@ -169,3 +169,13 @@ fi
 if type bat >/dev/null 2>&1; then
     export BAT_THEME=Dracula
 fi
+
+# miseを有効化する
+# NOTE: Git Bashでは"Command not found"と表示され続けて正常に動作しないため、暫定的にWSL側でのみ利用する
+if type mise >/dev/null 2>&1; then
+    case $(uname -a) in
+    Linux*)
+        eval "$(mise activate bash)"
+        ;;
+    esac
+fi

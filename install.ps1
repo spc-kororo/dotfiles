@@ -213,6 +213,16 @@ if (!(Get-Command wt | Where-object { $_.Name -match $cmd })) {
 }
 New-Item -ItemType SymbolicLink -Force -Path $env:LOCALAPPDATA/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json -Target $REPO_HOME/config/WindowsTerminal/settings.json
 
+# PowerToys
+if (!(Get-Command PowerToys | Where-object { $_.Name -match $cmd })) {
+    winget install --id "Microsoft.PowerToys"
+}
+
+# Mise
+if (!(Get-Command mise | Where-object { $_.Name -match $cmd })) {
+    winget install jdx.mise
+}
+
 # 各種config
 $excludedList = @(
     ".profile"
